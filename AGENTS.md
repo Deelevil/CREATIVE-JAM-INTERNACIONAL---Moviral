@@ -6,6 +6,7 @@ vecinos con coche llevan a personas de las aldeas al hospital, la farmacia o el 
 Es una demo: no hay backend, pagos ni viajes reales. Todo vive en la memoria del navegador.
 
 ## Archivos
+- `index.html`: portada con enlaces a las dos páginas. Es la raíz de GitHub Pages.
 - `Moviral-web.html`: web de demostración (login de prueba, pedir y ofrecer viaje,
   mis viajes, bonos). Idiomas es, gl, pt y en en el objeto `T` del script.
 - `MOVIRAL-app.html`: prototipo móvil sencillo (pasajero y conductor). Idiomas pt y es
