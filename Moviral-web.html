@@ -95,6 +95,11 @@ if(!T[L]){const n=(navigator.language||"es").slice(0,2);L=T[n]?n:"es"}
 let S={user:null,mode:"in",view:"home",dest:"",result:null,pub:null,seats:3,back:true,from:"Friol",day:"1",h:"09:30",of:"Friol",od:"hosp",oh:"08:30",bonos:2,nid:10,mine:[],vouch:[],
  trips:[{id:1,drv:"Marta R.",from:"Friol",dest:"hosp",dep:"08:15",seats:2},{id:2,drv:"Julián P.",from:"Guitiriz",dest:"merc",dep:"09:00",seats:2},{id:3,drv:"Ana B.",from:"Begonte",dest:"merc",dep:"09:30",seats:4}],
  wait:[{id:1,n:"Rosa V.",from:"Begonte",dest:"salud",day:2,h:"09:00"},{id:2,n:"Antonia P.",from:"Castro de Rei",dest:"hosp",day:3,h:"08:45"},{id:3,n:"Manuel S.",from:"Guitiriz",dest:"hosp",day:1,h:"10:00"}]};
+// La sesión de la demo (usuario, viajes, bonos…) se guarda en este navegador para que no se pierda
+// al recargar. «Salir» la borra y deja la demo como al principio.
+const S0=JSON.stringify(S);
+try{Object.assign(S,JSON.parse(localStorage.getItem("mv-state"))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem("mv-state",JSON.stringify({...S,result:null,pub:null}))}catch(e){}};
 const $=s=>document.querySelector(s);
 const t=k=>T[L][k]??T.es[k]??k;
 const fmt=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]??"");
@@ -150,6 +155,7 @@ function vBonus(){return `<h1>${t("bT")}</h1><div class="saldo"><span>${t("have"
  ${S.vouch.length?`<h2>${t("myV")}</h2>`+S.vouch.map(v=>`<div class="card row"><div><b>${SV[v.i][0]} ${t(SV[v.i][1])}</b><div class="meta">${fmt(t("code"),{c:v.code})}</div></div><span class="tag">${t("act")}</span></div>`).join(""):""}`}
 
 function render(){
+ save();
  document.documentElement.lang=L;
  const nav=S.user?`<nav aria-label="Menu">${[["home","nHome"],["ask","nAsk"],["offer","nOffer"],["trips","nTrips"],["bonus","nBonus"]].map(([k,n])=>`<button data-go="${k}" class="${S.view===k?"on":""}" ${S.view===k?'aria-current="page"':""}>${t(n)}</button>`).join("")}</nav>`:`<div class="pad"></div>`;
  $("#hd").innerHTML=`<div class="in"><div class="top"><p class="brand">${logo()}<span>Moviral<small>${t("tag")}</small></span></p><div class="tr"><select id="lang" aria-label="Idioma / Language">${LANGS.map(([c,n])=>`<option value="${c}" ${c===L?"selected":""}>${n}</option>`).join("")}</select>${S.user?`<button class="chip" data-out="1">${t("out")}</button>`:""}</div></div>${nav}</div>`;
@@ -175,7 +181,7 @@ document.addEventListener("click",e=>{
  if(d.mode){S.mode=d.mode;render()}
  else if(d.login){const em=$("#li-e").value.trim(),pw=$("#li-p").value;if(!em||!pw){toast(t("need"));return}
   const nm=S.mode==="up"&&$("#li-n").value.trim()?$("#li-n").value.trim():em.split("@")[0];S.user=nm.charAt(0).toUpperCase()+nm.slice(1);S.view="home";render()}
- else if(d.out){S.user=null;render()}
+ else if(d.out){S=JSON.parse(S0);try{localStorage.removeItem("mv-state")}catch(x){}render()}
  else if(d.store)toast(t("soon"));
  else if(d.go){S.view=d.go;render();window.scrollTo(0,0)}
  else if(d.help)toast(t("callT"));
