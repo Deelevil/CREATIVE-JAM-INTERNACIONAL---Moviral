@@ -89,7 +89,7 @@ const KW={hosp:["hospital"],salud:["salud","saúde","health"],farm:["farmacia","
 const SV=[["⛽","s_fuel","Repsol (demo)","c3",1],["🧽","s_wash","Lavadero local","",2],["🛞","s_tyre","Taller Hnos. Ruiz","",3],["🔧","s_oil","Taller Hnos. Ruiz","c15",4]];
 let L="es";try{L=localStorage.getItem("mv-lang")||""}catch(e){}
 if(!T[L]){const n=(navigator.language||"es").slice(0,2);L=T[n]?n:"es"}
-let S={user:null,mode:"in",view:"home",dest:"",result:null,pub:null,seats:3,back:true,bonos:2,nid:10,mine:[],vouch:[],
+let S={user:null,mode:"in",view:"home",dest:"",result:null,pub:null,seats:3,back:true,from:"Friol",day:"1",h:"09:30",of:"Friol",od:"hosp",oh:"08:30",bonos:2,nid:10,mine:[],vouch:[],
  trips:[{id:1,drv:"Marta R.",from:"Friol",dest:"hosp",dep:"08:15",seats:2},{id:2,drv:"Julián P.",from:"Guitiriz",dest:"merc",dep:"09:00",seats:2},{id:3,drv:"Ana B.",from:"Begonte",dest:"merc",dep:"09:30",seats:4}],
  wait:[{id:1,n:"Rosa V.",from:"Begonte",dest:"salud",day:2,h:"09:00"},{id:2,n:"Antonia P.",from:"Castro de Rei",dest:"hosp",day:3,h:"08:45"},{id:3,n:"Manuel S.",from:"Guitiriz",dest:"hosp",day:1,h:"10:00"}]};
 const $=s=>document.querySelector(s);
@@ -121,16 +121,16 @@ function vAsk(){const r=S.result;
  <div class="card"><button type="button" class="btn sec" style="margin-top:0" data-voice="1">${t("voice")}</button>
  <label for="pd">${t("dest")}</label><input type="text" id="pd" value="${dd(S.dest)}" placeholder="${t("destPh")}">
  <div class="chips">${IDS.map(i=>`<button type="button" class="chip ${S.dest===i?"on":""}" data-dest="${i}">${ICON[i]} ${t("p_"+i)}</button>`).join("")}</div>
- <label for="pf">${t("from")}</label><select id="pf">${opt(TOWNS)}</select>
- <label for="pdy">${t("day")}</label><select id="pdy">${[0,1,2,3,4].map(i=>`<option value="${i}" ${i==1?"selected":""}>${t("d"+i)}</option>`).join("")}</select>
- <label for="ph">${t("hour")}</label><input type="time" id="ph" value="09:30">
+ <label for="pf">${t("from")}</label><select id="pf">${opt(TOWNS,S.from)}</select>
+ <label for="pdy">${t("day")}</label><select id="pdy">${[0,1,2,3,4].map(i=>`<option value="${i}" ${String(i)===String(S.day)?"selected":""}>${t("d"+i)}</option>`).join("")}</select>
+ <label for="ph">${t("hour")}</label><input type="time" id="ph" value="${S.h}">
  <label><input type="checkbox" id="pb" ${S.back?"checked":""}>${t("back")}</label>
  <button class="btn" data-ask="1">${t("ask")}</button></div>
  ${r?(r.m?`<div class="ok"><b>${t("foundT")}</b><br>${fmt(t("foundM"),{drv:r.m.drv,from:r.m.from,dep:r.m.dep,dest:dd(r.m.dest)})}</div>`:`<div class="wait"><b>${t("waitT")}</b><br>${t("waitM")}</div>`):""}`}
 function vOffer(){return `<h1>${t("oT")}</h1><p class="lead">${t("oL")}</p>
- <div class="card"><label for="of">${t("from")}</label><select id="of">${opt(TOWNS)}</select>
- <label for="od">${t("to")}</label><select id="od">${IDS.map(i=>`<option value="${i}">${t("p_"+i)}</option>`).join("")}</select>
- <label for="oh">${t("dep")}</label><input type="time" id="oh" value="08:30">
+ <div class="card"><label for="of">${t("from")}</label><select id="of">${opt(TOWNS,S.of)}</select>
+ <label for="od">${t("to")}</label><select id="od">${IDS.map(i=>`<option value="${i}" ${S.od===i?"selected":""}>${t("p_"+i)}</option>`).join("")}</select>
+ <label for="oh">${t("dep")}</label><input type="time" id="oh" value="${S.oh}">
  <label>${t("seats")}</label><div class="chips">${[1,2,3,4].map(n=>`<button type="button" class="chip ${S.seats===n?"on":""}" data-seat="${n}">${n}</button>`).join("")}</div>
  <button class="btn" data-pub="1">${t("pub")}</button></div>
  ${S.pub?`<div class="ok">${fmt(t("pubM"),{d:dd(S.pub.d),n:S.pub.n})}</div>`:""}
@@ -156,6 +156,11 @@ function voice(){
   r.onerror=()=>toast(t("noVoice"));r.start();toast(t("listen"))}catch(e){toast(t("noVoice"))}
 }
 
+// Lo que se escribe o elige en los formularios se guarda en S, para que no se pierda
+// cuando la pantalla se vuelve a pintar (al tocar un destino, las plazas, la voz o el idioma).
+const KEEP={pd:"dest",pf:"from",pdy:"day",ph:"h",pb:"back",of:"of",od:"od",oh:"oh"};
+const keep=e=>{const k=KEEP[e.target.id];if(k)S[k]=e.target.type==="checkbox"?e.target.checked:e.target.value};
+document.addEventListener("input",keep);document.addEventListener("change",keep);
 document.addEventListener("change",e=>{if(e.target.id==="lang"){L=e.target.value;try{localStorage.setItem("mv-lang",L)}catch(x){}render()}});
 document.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
