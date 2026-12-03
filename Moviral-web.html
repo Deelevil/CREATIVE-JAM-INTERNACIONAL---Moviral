@@ -90,7 +90,7 @@ en:{tag:"Ride with your neighbours",nHome:"Home",nAsk:"Find a ride",nOffer:"Offe
 const TOWNS=["Friol","Guitiriz","Begonte","Outeiro de Rei","Castro de Rei"];
 const IDS=["hosp","salud","farm","merc"],ICON={hosp:"🏥",salud:"🩺",farm:"💊",merc:"🧺"};
 const KW={hosp:["hospital","lucus"],salud:["salud","saúde","health"],farm:["farmacia","farmácia","pharmacy"],merc:["mercado","market"]};
-const SV=[["⛽","s_fuel","Repsol (demo)","c3",1],["🧽","s_wash","Lavadero local","",2],["🛞","s_tyre","Taller Hnos. Ruiz","",3],["🔧","s_oil","Taller Hnos. Ruiz","c15",4]];
+const SV=[["⛽","s_fuel","Gasolinera de Friol","c3",1],["🧽","s_wash","Lavadero de Guitiriz","",2],["🛞","s_tyre","Taller Hnos. Ruiz","",3],["🔧","s_oil","Taller Hnos. Ruiz","c15",4]];
 let L="es";try{L=localStorage.getItem("mv-lang")||""}catch(e){}
 if(!T[L]){const n=(navigator.language||"es").slice(0,2);L=T[n]?n:"es"}
 let S={user:null,mode:"in",view:"home",dest:"",result:null,pub:null,seats:3,back:true,from:"Friol",day:"1",h:"09:30",of:"Friol",od:"hosp",oh:"08:30",bonos:2,nid:10,mine:[],vouch:[],
