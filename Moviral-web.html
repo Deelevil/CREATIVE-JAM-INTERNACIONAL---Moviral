@@ -109,7 +109,7 @@ const dd=d=>IDS.includes(d)?t("p_"+d):d;
 // Días: 0 = hoy, 1 = mañana; del 2 en adelante, el día de la semana que toca contando desde hoy.
 // El gallego va escrito aquí porque muchos navegadores no traen los nombres en gallego.
 const GLD=["domingo","luns","martes","mércores","xoves","venres","sábado"];
-const dayName=i=>{i=+i;if(i<2)return t("d"+i);const d=new Date();d.setDate(d.getDate()+i);const n=L==="gl"?GLD[d.getDay()]:d.toLocaleDateString(VOICE[L],{weekday:"long"});return n.charAt(0).toUpperCase()+n.slice(1)};
+const dayName=i=>{i=+i;if(!(i>=0))return "";if(i<2)return t("d"+i);const d=new Date();d.setDate(d.getDate()+i);const n=L==="gl"?GLD[d.getDay()]:d.toLocaleDateString(VOICE[L],{weekday:"long"});return n.charAt(0).toUpperCase()+n.slice(1)};
 const toast=m=>{const e=$("#toast");e.textContent=m;e.classList.remove("hide");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.add("hide"),3000)};
 const opt=(a,sel)=>a.map(x=>`<option ${x===sel?"selected":""}>${x}</option>`).join("");
 const resolve=x=>{const s=x.toLowerCase();return IDS.find(i=>t("p_"+i).toLowerCase()===s||KW[i].some(w=>s.includes(w)))||x};
