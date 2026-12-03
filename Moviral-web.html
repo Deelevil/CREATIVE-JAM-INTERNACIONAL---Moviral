@@ -123,7 +123,7 @@ function dlCard(){return `<div class="card"><b>📲 ${t("dl")}</b><div class="me
 function vLanding(){
  const up=S.mode==="up";
  return `${logo("xl")}<h1>${t("wt")}</h1><p class="lead">${t("wl")}</p>
- <div class="card"><div class="chips"><button class="chip ${up?"":"on"}" data-mode="in">${t("lg")}</button><button class="chip ${up?"on":""}" data-mode="up">${t("rg")}</button></div>
+ <div class="card"><div class="chips"><button class="chip ${up?"":"on"}" aria-pressed="${!up}" data-mode="in">${t("lg")}</button><button class="chip ${up?"on":""}" aria-pressed="${up}" data-mode="up">${t("rg")}</button></div>
  ${up?`<label for="li-n">${t("nm")}</label><input id="li-n" type="text" autocomplete="name">`:""}
  <label for="li-e">${t("em")}</label><input id="li-e" type="email" autocomplete="email">
  <label for="li-p">${t("pw")}</label><input id="li-p" type="password" autocomplete="current-password">
@@ -139,7 +139,7 @@ function vAsk(){const r=S.result;
  return `<h1>${t("aT")}</h1><p class="lead">${t("aL")}</p>
  <div class="card"><button type="button" class="btn sec" style="margin-top:0" data-voice="1">${t("voice")}</button>
  <label for="pd">${t("dest")}</label><input type="text" id="pd" value="${esc(dd(S.dest))}" placeholder="${t("destPh")}">
- <div class="chips">${IDS.map(i=>`<button type="button" class="chip ${S.dest===i?"on":""}" data-dest="${i}">${ICON[i]} ${t("p_"+i)}</button>`).join("")}</div>
+ <div class="chips" role="group" aria-label="${t("dest")}">${IDS.map(i=>`<button type="button" class="chip ${S.dest===i?"on":""}" aria-pressed="${S.dest===i}" data-dest="${i}">${ICON[i]} ${t("p_"+i)}</button>`).join("")}</div>
  <label for="pf">${t("from")}</label><select id="pf">${opt(TOWNS,S.from)}</select>
  <label for="pdy">${t("day")}</label><select id="pdy">${[0,1,2,3,4].map(i=>`<option value="${i}" ${String(i)===String(S.day)?"selected":""}>${dayName(i)}</option>`).join("")}</select>
  <label for="ph">${t("hour")}</label><input type="time" id="ph" value="${S.h}">
@@ -150,7 +150,7 @@ function vOffer(){return `<h1>${t("oT")}</h1><p class="lead">${t("oL")}</p>
  <div class="card"><label for="of">${t("from")}</label><select id="of">${opt(TOWNS,S.of)}</select>
  <label for="od">${t("to")}</label><select id="od">${IDS.map(i=>`<option value="${i}" ${S.od===i?"selected":""}>${t("p_"+i)}</option>`).join("")}</select>
  <label for="oh">${t("dep")}</label><input type="time" id="oh" value="${S.oh}">
- <label>${t("seats")}</label><div class="chips">${[1,2,3,4].map(n=>`<button type="button" class="chip ${S.seats===n?"on":""}" data-seat="${n}">${n}</button>`).join("")}</div>
+ <label id="seatsL">${t("seats")}</label><div class="chips" role="group" aria-labelledby="seatsL">${[1,2,3,4].map(n=>`<button type="button" class="chip ${S.seats===n?"on":""}" aria-pressed="${S.seats===n}" data-seat="${n}">${n}</button>`).join("")}</div>
  <button class="btn" data-pub="1">${t("pub")}</button></div>
  ${S.pub?`<div class="ok">${fmt(t("pubM"),{d:dd(S.pub.d),n:S.pub.n})}</div>`:""}
  <h2>${t("wT")}</h2>
