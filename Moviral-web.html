@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Moviral</title>
+<!-- LOGO (icono de la pestaña): cuando haya logo, cambia este href por "logo.svg" o "logo.png". -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%232b7a27'/><text x='32' y='45' font-family='Arial' font-weight='700' font-size='38' text-anchor='middle' fill='white'>M</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
@@ -20,7 +22,10 @@ header{background:var(--g);color:var(--on);padding:14px 18px 0}
 .tr{display:flex;gap:8px;align-items:center}
 .brand{display:flex;align-items:center;gap:12px;font-size:26px;font-weight:700;margin:0}
 .brand small{display:block;font-size:14px;font-weight:400;opacity:.9}
-.logo{width:44px;height:44px;border-radius:12px;background:var(--on);color:var(--g);display:grid;place-items:center;font-size:28px;font-weight:700}
+.logo{flex:none;display:block;height:44px;width:auto;max-width:180px;object-fit:contain}
+span.logo{width:44px;border-radius:12px;background:var(--on);color:var(--g);display:grid;place-items:center;font-size:28px;font-weight:700}
+.logo.xl{height:96px;max-width:320px;margin:4px 0 14px}
+span.logo.xl{width:96px;border-radius:24px;background:var(--g);color:var(--on);font-size:60px}
 #lang{width:auto;margin:0;padding:8px 10px;font-size:16px;border-radius:10px}
 nav{display:flex;gap:4px;overflow-x:auto;margin-top:10px}
 nav button{border:0;background:transparent;color:inherit;opacity:.85;font:inherit;font-size:17px;padding:12px 14px;border-radius:12px 12px 0 0;cursor:pointer;white-space:nowrap}
@@ -66,6 +71,10 @@ header .chip{background:transparent;color:var(--on);border-color:var(--on);paddi
 <div class="toast hide" id="toast" role="status"></div>
 
 <script>
+// LOGO: cuando tengáis el logo, subidlo a la raíz del repo y poned aquí su nombre, p. ej. "logo.svg".
+// Vacío = se ve la "M" provisional. Sale en la cabecera y, más grande, en la portada.
+const LOGO="";
+const logo=(c="")=>LOGO?`<img class="logo ${c}" src="${LOGO}" alt="">`:`<span class="logo ${c}" aria-hidden="true">M</span>`;
 const LANGS=[["es","Castellano"],["gl","Galego"],["pt","Português"],["en","English"]];
 const VOICE={es:"es-ES",gl:"gl-ES",pt:"pt-PT",en:"en-GB"};
 const T={
@@ -95,7 +104,7 @@ function dlCard(){return `<div class="card"><b>📲 ${t("dl")}</b><div class="me
 
 function vLanding(){
  const up=S.mode==="up";
- return `<h1>${t("wt")}</h1><p class="lead">${t("wl")}</p>
+ return `${logo("xl")}<h1>${t("wt")}</h1><p class="lead">${t("wl")}</p>
  <div class="card"><div class="chips"><button class="chip ${up?"":"on"}" data-mode="in">${t("lg")}</button><button class="chip ${up?"on":""}" data-mode="up">${t("rg")}</button></div>
  ${up?`<label for="li-n">${t("nm")}</label><input id="li-n" type="text" autocomplete="name">`:""}
  <label for="li-e">${t("em")}</label><input id="li-e" type="email" autocomplete="email">
@@ -135,7 +144,7 @@ function vBonus(){return `<h1>${t("bT")}</h1><div class="saldo"><span>${t("have"
 function render(){
  document.documentElement.lang=L;
  const nav=S.user?`<nav aria-label="Menu">${[["home","nHome"],["ask","nAsk"],["offer","nOffer"],["trips","nTrips"],["bonus","nBonus"]].map(([k,n])=>`<button data-go="${k}" class="${S.view===k?"on":""}" ${S.view===k?'aria-current="page"':""}>${t(n)}</button>`).join("")}</nav>`:`<div class="pad"></div>`;
- $("#hd").innerHTML=`<div class="in"><div class="top"><p class="brand"><span class="logo" aria-hidden="true">M</span><span>Moviral<small>${t("tag")}</small></span></p><div class="tr"><select id="lang" aria-label="Idioma / Language">${LANGS.map(([c,n])=>`<option value="${c}" ${c===L?"selected":""}>${n}</option>`).join("")}</select>${S.user?`<button class="chip" data-out="1">${t("out")}</button>`:""}</div></div>${nav}</div>`;
+ $("#hd").innerHTML=`<div class="in"><div class="top"><p class="brand">${logo()}<span>Moviral<small>${t("tag")}</small></span></p><div class="tr"><select id="lang" aria-label="Idioma / Language">${LANGS.map(([c,n])=>`<option value="${c}" ${c===L?"selected":""}>${n}</option>`).join("")}</select>${S.user?`<button class="chip" data-out="1">${t("out")}</button>`:""}</div></div>${nav}</div>`;
  $("#main").innerHTML=S.user?{home:vHome,ask:vAsk,offer:vOffer,trips:vTrips,bonus:vBonus}[S.view]():vLanding();
 }
 
