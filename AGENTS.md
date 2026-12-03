@@ -27,6 +27,13 @@ Es una demo: no hay backend, pagos ni viajes reales. Todo vive en la memoria del
   En la descripción: qué cambia, en qué archivo y cómo probarlo.
 - Para probar, abre el HTML en el navegador. No hay tests ni build.
 
+## Diseño (igual en las dos páginas)
+- Colores: solo las variables de `:root` (beige y verde). Ni colores nuevos ni modo oscuro.
+- Tipografía: Montserrat, ya cargada. Negrita (700) solo en títulos; el resto en 400.
+- Logo: solo en los huecos `.logo`. Se cambia en la línea `const LOGO` y en el favicon.
+- Los usuarios son personas mayores: texto grande, buen contraste y nada que se
+  desborde en un móvil de 360 px.
+
 ## Seguridad (el repo es público)
 - No subas claves, tokens, contraseñas ni archivos `.env`.
 - No metas datos personales reales (nombres, teléfonos, correos, direcciones).
