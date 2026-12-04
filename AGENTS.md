@@ -10,8 +10,8 @@ Es una demo: no hay backend, pagos ni viajes reales. Todo vive en la memoria del
   no le añadas contenido ni cambies a dónde redirige.
 - `Moviral-web.html`: web de demostración (login de prueba, pedir y ofrecer viaje,
   mis viajes, bonos). Idiomas es, gl, pt y en en el objeto `T` del script.
-- `MOVIRAL-app.html`: prototipo móvil sencillo (pasajero y conductor). Idiomas pt y es
-  en el objeto `dict`; el texto base es el portugués.
+- `MOVIRAL-app.html`: prototipo móvil sencillo (pasajero y conductor). Idiomas pt, es, gl
+  y en en `dict`, `dictGl` y `dictEn`; el texto base (la clave) es el portugués.
 - Son independientes: cada uno es un solo archivo con HTML, CSS y JS, sin build.
 
 ## Reglas
