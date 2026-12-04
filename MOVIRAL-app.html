@@ -170,6 +170,14 @@ function locate(){const fail=()=>say('gmsg','Não foi possível saber onde está
 // Lee en voz alta la tarjeta del pedido, para quien ve mal. Solo si el navegador sabe hablar.
 function readAloud(){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(['pmsg','sum','drv'].map(id=>$(id).textContent).filter(Boolean).join(' '));u.lang=lang==='gl'&&!speechSynthesis.getVoices().some(v=>/^gl/i.test(v.lang))?'es-ES':LOC[lang];u.rate=.9;speechSynthesis.speak(u)}
 $('speak').hidden=!('speechSynthesis' in window);
+// «Partilhar com um familiar»: manda el resumen del pedido (y la conductora, si ya está confirmado)
+// con el menú de compartir del móvil; si el navegador no lo tiene, abre WhatsApp.
+Object.assign(dict,{"📲 Partilhar com um familiar":"📲 Compartir con un familiar","Pedi uma boleia com a Moviral: {t}":"He pedido un viaje con Moviral: {t}"});
+Object.assign(dictGl,{"📲 Partilhar com um familiar":"📲 Compartir cun familiar","Pedi uma boleia com a Moviral: {t}":"Pedín unha viaxe con Moviral: {t}"});
+Object.assign(dictEn,{"📲 Partilhar com um familiar":"📲 Share with a relative","Pedi uma boleia com a Moviral: {t}":"I have asked for a ride with Moviral: {t}"});
+function shareTrip(){const text=[tr('Pedi uma boleia com a Moviral: {t}').replace('{t}',trip(request)),$('drv').textContent].filter(Boolean).join(' ');
+ if(navigator.share)navigator.share({text}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener')}
+mapBtn('shareP',$('call'),'📲 Partilhar com um familiar',shareTrip);
 // Idioma: el elegido la última vez en este móvil; si no hay, el primero del móvil que la app tenga
 // (pt, es o gl). Si no coincide ninguno, portugués.
 const LK="moviral-idioma";
