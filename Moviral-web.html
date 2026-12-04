@@ -106,6 +106,8 @@ const mins=s=>{const [a,b]=String(s).split(":").map(Number);return a*60+b};
 const t=k=>T[L][k]??T.es[k]??k;
 const fmt=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]??"");
 const dd=d=>IDS.includes(d)?t("p_"+d):d;
+// Texto escrito por el usuario (nombre, destino): se escapa antes de meterlo en el HTML.
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 // Días: 0 = hoy, 1 = mañana; del 2 en adelante, el día de la semana que toca contando desde hoy.
 // El gallego va escrito aquí porque muchos navegadores no traen los nombres en gallego.
 const GLD=["domingo","luns","martes","mércores","xoves","venres","sábado"];
@@ -125,7 +127,7 @@ function vLanding(){
  <label for="li-p">${t("pw")}</label><input id="li-p" type="password" autocomplete="current-password">
  <button class="btn" data-login="1">${up?t("mk"):t("go")}</button><p class="meta" style="margin-bottom:0">${t("demo")}</p></div>${dlCard()}`;
 }
-function vHome(){return `<h1>${fmt(t("hi"),{n:S.user})}</h1>
+function vHome(){return `<h1>${fmt(t("hi"),{n:esc(S.user)})}</h1>
  <button class="big main" data-go="ask"><span class="ic">🙋</span><div><b>${t("bAsk")}</b><span>${t("bAskS")}</span></div></button>
  <button class="big" data-go="offer"><span class="ic">🚗</span><div><b>${t("bOff")}</b><span>${t("bOffS")}</span></div></button>
  <button class="big" data-go="trips"><span class="ic">🗓️</span><div><b>${t("nTrips")}</b><span>${t("bTripS")}</span></div></button>
@@ -134,14 +136,14 @@ function vHome(){return `<h1>${fmt(t("hi"),{n:S.user})}</h1>
 function vAsk(){const r=S.result;
  return `<h1>${t("aT")}</h1><p class="lead">${t("aL")}</p>
  <div class="card"><button type="button" class="btn sec" style="margin-top:0" data-voice="1">${t("voice")}</button>
- <label for="pd">${t("dest")}</label><input type="text" id="pd" value="${dd(S.dest)}" placeholder="${t("destPh")}">
+ <label for="pd">${t("dest")}</label><input type="text" id="pd" value="${esc(dd(S.dest))}" placeholder="${t("destPh")}">
  <div class="chips">${IDS.map(i=>`<button type="button" class="chip ${S.dest===i?"on":""}" data-dest="${i}">${ICON[i]} ${t("p_"+i)}</button>`).join("")}</div>
  <label for="pf">${t("from")}</label><select id="pf">${opt(TOWNS,S.from)}</select>
  <label for="pdy">${t("day")}</label><select id="pdy">${[0,1,2,3,4].map(i=>`<option value="${i}" ${String(i)===String(S.day)?"selected":""}>${dayName(i)}</option>`).join("")}</select>
  <label for="ph">${t("hour")}</label><input type="time" id="ph" value="${S.h}">
  <label><input type="checkbox" id="pb" ${S.back?"checked":""}>${t("back")}</label>
  <button class="btn" data-ask="1">${t("ask")}</button></div>
- ${r?(r.m?`<div class="ok"><b>${t("foundT")}</b><br>${fmt(t("foundM"),{drv:r.m.drv,from:r.m.from,dep:r.m.dep,dest:dd(r.m.dest)})}</div>`:`<div class="wait"><b>${t("waitT")}</b><br>${t("waitM")}</div>`):""}`}
+ ${r?(r.m?`<div class="ok"><b>${t("foundT")}</b><br>${fmt(t("foundM"),{drv:esc(r.m.drv),from:r.m.from,dep:r.m.dep,dest:dd(r.m.dest)})}</div>`:`<div class="wait"><b>${t("waitT")}</b><br>${t("waitM")}</div>`):""}`}
 function vOffer(){return `<h1>${t("oT")}</h1><p class="lead">${t("oL")}</p>
  <div class="card"><label for="of">${t("from")}</label><select id="of">${opt(TOWNS,S.of)}</select>
  <label for="od">${t("to")}</label><select id="od">${IDS.map(i=>`<option value="${i}" ${S.od===i?"selected":""}>${t("p_"+i)}</option>`).join("")}</select>
@@ -150,8 +152,8 @@ function vOffer(){return `<h1>${t("oT")}</h1><p class="lead">${t("oL")}</p>
  <button class="btn" data-pub="1">${t("pub")}</button></div>
  ${S.pub?`<div class="ok">${fmt(t("pubM"),{d:dd(S.pub.d),n:S.pub.n})}</div>`:""}
  <h2>${t("wT")}</h2>
- ${S.wait.length?S.wait.map(x=>`<div class="card"><div class="row"><div><b>${x.n||t("you")}</b><div class="meta">${x.from} → ${dd(x.dest)}<br>${dayName(x.day)} · ${x.h}</div></div><button class="btn sm" data-take="${x.id}">${t("take")}</button></div></div>`).join(""):`<div class="card meta">${t("wEmpty")}</div>`}`}
-function vTrips(){return `<h1>${t("tT")}</h1>${S.mine.length?S.mine.map(m=>`<div class="card"><div class="row"><b>${dd(m.dest)}</b><span class="tag ${m.k==="pend"?"p":""}">${t("s_"+m.k)}</span></div><div class="meta">${fmt(t("m_"+m.k),{day:dayName(m.day),drv:m.drv,dep:m.dep,from:m.from,h:m.h,seats:m.seats,n:m.n||t("you")})}</div>${m.id?`<button class="btn sec sm cancel" data-cancel="${m.id}">${t("cancel")}</button>`:""}</div>`).join(""):`<div class="card meta">${t("tEmpty")}</div>`}`}
+ ${S.wait.length?S.wait.map(x=>`<div class="card"><div class="row"><div><b>${x.n?esc(x.n):t("you")}</b><div class="meta">${x.from} → ${esc(dd(x.dest))}<br>${dayName(x.day)} · ${x.h}</div></div><button class="btn sm" data-take="${x.id}">${t("take")}</button></div></div>`).join(""):`<div class="card meta">${t("wEmpty")}</div>`}`}
+function vTrips(){return `<h1>${t("tT")}</h1>${S.mine.length?S.mine.map(m=>`<div class="card"><div class="row"><b>${esc(dd(m.dest))}</b><span class="tag ${m.k==="pend"?"p":""}">${t("s_"+m.k)}</span></div><div class="meta">${fmt(t("m_"+m.k),{day:dayName(m.day),drv:esc(m.drv),dep:m.dep,from:m.from,h:m.h,seats:m.seats,n:m.n?esc(m.n):t("you")})}</div>${m.id?`<button class="btn sec sm cancel" data-cancel="${m.id}">${t("cancel")}</button>`:""}</div>`).join(""):`<div class="card meta">${t("tEmpty")}</div>`}`}
 function vBonus(){return `<h1>${t("bT")}</h1><div class="saldo"><span>${t("have")}</span><b>${S.bonos}</b><span>${t("eq")}</span></div><h2>${t("rT")}</h2>
  ${SV.map((s,i)=>`<div class="card"><div class="row"><div><b>${s[0]} ${t(s[1])}</b><div class="meta">${s[2]}${s[3]?" · "+t(s[3]):""}</div></div><b>${s[4]}</b></div><button class="btn ${S.bonos<s[4]?"":"sec"}" style="margin-top:12px" data-redeem="${i}" ${S.bonos<s[4]?"disabled":""}>${S.bonos<s[4]?fmt(t("miss"),{n:s[4]-S.bonos}):t("redeem")}</button></div>`).join("")}
  ${S.vouch.length?`<h2>${t("myV")}</h2>`+S.vouch.map(v=>`<div class="card row"><div><b>${SV[v.i][0]} ${t(SV[v.i][1])}</b><div class="meta">${fmt(t("code"),{c:v.code})}</div></div><span class="tag">${t("act")}</span></div>`).join(""):""}`}
