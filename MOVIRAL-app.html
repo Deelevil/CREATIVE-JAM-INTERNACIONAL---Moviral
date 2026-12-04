@@ -187,6 +187,22 @@ $('lang').addEventListener('change',e=>{language(e.target.value);store.set(LK,la
 const ZK="moviral-letra";
 function bigText(on,save){document.body.classList.toggle('big',on);$('zoom').setAttribute('aria-pressed',String(on));if(save)store.set(ZK,on)}
 bigText(store.get(ZK,false)===true);
+// «Adicionar ao calendário»: descarga un archivo .ics con la ida (desde la recogida, o 45 min antes de la llegada)
+// y, si hay vuelta, otra cita de 1 hora. Cada una con aviso 1 hora antes. El móvil lo abre con su calendario.
+Object.assign(dict,{"📅 Adicionar ao calendário":"📅 Añadir al calendario","Boleia Moviral: {d}":"Viaje Moviral: {d}","Regresso: {d}":"Vuelta: {d}"});
+Object.assign(dictGl,{"📅 Adicionar ao calendário":"📅 Engadir ao calendario","Boleia Moviral: {d}":"Viaxe Moviral: {d}","Regresso: {d}":"Volta: {d}"});
+Object.assign(dictEn,{"📅 Adicionar ao calendário":"📅 Add to calendar","Boleia Moviral: {d}":"Moviral ride: {d}","Regresso: {d}":"Ride back: {d}"});
+const icsEsc=t=>String(t).replace(/([\\,;])/g,'\\$1').replace(/\n/g,'\\n');
+const icsFold=l=>l.match(/.{1,60}/gu).join('\r\n ');
+function addToCalendar(){const r=request,d=tr(r.dest),when=(h)=>r.day.replaceAll('-','')+'T'+h.replace(':','')+'00',
+ stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',note=$('drv').textContent||trip(r),
+ ev=(id,from,to,title)=>['BEGIN:VEVENT',`UID:${id}-${Date.now()}@moviral`,'DTSTAMP:'+stamp,'DTSTART:'+when(from),'DTEND:'+when(to),'SUMMARY:'+icsEsc(title),
+  'DESCRIPTION:'+icsEsc(note),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(title),'TRIGGER:-PT1H','END:VALARM','END:VEVENT'];
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Moviral//Demo//PT',...ev('ida',pickup||before(r.hour,45),r.hour,tr('Boleia Moviral: {d}').replace('{d}',d)),
+  ...(r.back&&r.ret?ev('volta',r.ret,before(r.ret,-60),tr('Regresso: {d}').replace('{d}',d)):[]),'END:VCALENDAR'].map(icsFold).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='moviral.ics';document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),5000);window.__ics=ics}
+mapBtn('calP',$('call'),'📅 Adicionar ao calendário',addToCalendar);
 // Si se marca «Preciso de regressar», la hora de regreso tiene que ser después de la de llegada.
 // El navegador no deja enviar el formulario y enseña el aviso junto al campo.
 function checkRet(){$('ret').setCustomValidity($('back').checked&&$('ret').value&&$('ret').value<=$('hour').value?tr('A hora de regresso tem de ser depois da chegada.'):'')}
