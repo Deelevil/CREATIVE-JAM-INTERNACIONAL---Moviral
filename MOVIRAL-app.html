@@ -64,7 +64,7 @@ function pick(d){$('dest').value=d}
 function recents(){const box=$('recent');box.replaceChildren(...store.get(RK,[]).map(d=>{const b=document.createElement('button');b.type='button';b.textContent=d;b.onclick=()=>pick(d);return b}));$('recentBox').hidden=!box.children.length}
 function remember(d){d=d.trim();if(!d)return;store.set(RK,[d,...store.get(RK,[]).filter(x=>x.toLowerCase()!==d.toLowerCase())].slice(0,5));recents()}
 function restoreRoute(){const r=store.get(TK,null);if(!r)return;route=r;$('origin').value=r.origin;$('dd').value=r.dest;$('departure').value=r.departure;$('seats').value=r.seats;$('detour').value=r.detour;$('recurring').checked=r.recurring}
-function forget(){store.del(RK);store.del(TK);route=null;recents();say('fmsg','Dados apagados deste telemóvel.')}
+function forget(){store.del(RK);store.del(TK);store.del(LK);route=null;recents();say('fmsg','Dados apagados deste telemóvel.')}
 document.querySelectorAll('#quick button').forEach(b=>b.onclick=()=>pick(b.lastChild.nodeValue.trim()));
 // Día: mañana por defecto, sin días pasados, y escrito con palabras ("sexta-feira, 4 de dezembro").
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -90,4 +90,9 @@ function drawList(){
  if(!items.length)$('list').append(el('p',tr('Sem pedidos.')));
 }
 function take(r,yes){if(r.own){if(yes){accepted=true;pickup=null}else skipped=true}else if(yes)r.ok=true;else r.gone=true;update();say('lmsg',yes?'Boleia aceite nesta demonstração.':'Pedido recusado.')}
-initDay();language("pt");show("p");recents();restoreRoute();</script></html>
+// Idioma: el elegido la última vez en este móvil; si no hay, el primero del móvil que la app tenga
+// (gallego → español). Si no coincide ninguno, portugués.
+const LK="moviral-idioma";
+function firstLang(){const s=store.get(LK,null);if(s==='pt'||s==='es')return s;return (navigator.languages||[navigator.language||'']).map(x=>String(x).slice(0,2).toLowerCase()).map(x=>x==='gl'?'es':x).find(x=>x==='pt'||x==='es')||'pt'}
+document.querySelectorAll('.flags button').forEach(b=>b.addEventListener('click',()=>store.set(LK,lang)));
+initDay();language(firstLang());show("p");recents();restoreRoute();</script></html>
