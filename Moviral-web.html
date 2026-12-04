@@ -182,6 +182,8 @@ const KEEP={pd:"dest",pf:"from",pdy:"day",ph:"h",pb:"back",of:"of",od:"od",oh:"o
 const keep=e=>{const k=KEEP[e.target.id];if(k)S[k]=e.target.type==="checkbox"?e.target.checked:e.target.value};
 document.addEventListener("input",keep);document.addEventListener("change",keep);
 document.addEventListener("change",e=>{if(e.target.id==="lang"){L=e.target.value;try{localStorage.setItem("mv-lang",L)}catch(x){}render()}});
+// Intro (o «Ir» en el teclado del móvil) envía: en la portada equivale a «Entrar» y en Destino a «Pedir viaje».
+document.addEventListener("keydown",e=>{if(e.key!=="Enter")return;const b=/^li-/.test(e.target.id)?$("[data-login]"):e.target.id==="pd"?$("[data-ask]"):null;if(b){e.preventDefault();b.click()}});
 document.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
  if(d.mode){S.mode=d.mode;render()}
