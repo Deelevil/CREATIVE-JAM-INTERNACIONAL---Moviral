@@ -92,7 +92,9 @@ header .chip{background:transparent;color:var(--on);border-color:var(--on);paddi
 // LOGO: archivo del logo en la raíz del repo.
 // Vacío = se ve la "M" provisional. Sale en la cabecera y, más grande, en la portada.
 const LOGO="logo.png";
-const logo=(c="")=>LOGO?`<img class="logo ${c}" src="${LOGO}" alt="">`:`<span class="logo ${c}" aria-hidden="true">M</span>`;
+const logo=(c="")=>LOGO?`<img class="logo ${c}" src="${LOGO}" alt="" onerror="logoFail(this)">`:`<span class="logo ${c}" aria-hidden="true">M</span>`;
+// Si el archivo del logo no carga (p. ej. el HTML abierto suelto, sin logo.png al lado), se pone la «M» provisional.
+function logoFail(i){const s=document.createElement("span");s.className=i.className;s.setAttribute("aria-hidden","true");s.textContent="M";i.replaceWith(s)}
 const LANGS=[["es","Castellano"],["gl","Galego"],["pt","Português"],["en","English"]];
 const VOICE={es:"es-ES",gl:"gl-ES",pt:"pt-PT",en:"en-GB"};
 const T={
