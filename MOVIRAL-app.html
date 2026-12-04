@@ -191,4 +191,15 @@ function autocomplete(id){
 }
 ['dest','origin','dd'].forEach(autocomplete);
 document.addEventListener('click',e=>{if(!e.target.closest('.sug,[aria-controls^="sug-"]'))closeSug()});
+// «Ver no Google Maps»: abre en otra pestaña el destino del pasajero o el trayecto del conductor
+// con un enlace público de Google Maps (sin clave). Los botones se crean aquí y se traducen con say().
+Object.assign(dict,{"🗺 Ver no Google Maps":"🗺 Ver en Google Maps","🗺 Ver o trajeto no Google Maps":"🗺 Ver el trayecto en Google Maps"});
+Object.assign(dictGl,{"🗺 Ver no Google Maps":"🗺 Ver en Google Maps","🗺 Ver o trajeto no Google Maps":"🗺 Ver o traxecto en Google Maps"});
+const gmaps=path=>window.open('https://www.google.com/maps/'+path,'_blank','noopener');
+function mapBtn(id,after,text,go){const b=el('button');b.type='button';b.id=id;after.after(b);say(id,text);b.onclick=go;return b}
+// Pasajero: en la tarjeta del pedido, busca el destino pedido.
+mapBtn('mapP',$('drv'),'🗺 Ver no Google Maps',()=>gmaps('search/?api=1&query='+encodeURIComponent(request.dest)));
+// Conductor: debajo de «Guardar trajeto», la ruta en coche de Partida a Destino tal como estén escritas.
+mapBtn('mapD',$('dmsg'),'🗺 Ver o trajeto no Google Maps',()=>{const o=$('origin'),d=$('dd');if(!o.reportValidity()||!d.reportValidity())return;
+ gmaps(`dir/?api=1&travelmode=driving&origin=${encodeURIComponent(o.value.trim())}&destination=${encodeURIComponent(d.value.trim())}`)});
 initDay();language(firstLang());show("p");recents();restoreRoute();</script></html>
