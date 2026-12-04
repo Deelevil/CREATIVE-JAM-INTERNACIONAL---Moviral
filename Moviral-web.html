@@ -101,6 +101,7 @@ const S0=JSON.stringify(S);
 try{Object.assign(S,JSON.parse(localStorage.getItem("mv-state"))||{})}catch(e){}
 const save=()=>{try{localStorage.setItem("mv-state",JSON.stringify({...S,result:null,pub:null}))}catch(e){}};
 const $=s=>document.querySelector(s);
+const mins=s=>{const [a,b]=String(s).split(":").map(Number);return a*60+b};
 const t=k=>T[L][k]??T.es[k]??k;
 const fmt=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]??"");
 const dd=d=>IDS.includes(d)?t("p_"+d):d;
@@ -191,7 +192,10 @@ document.addEventListener("click",e=>{
  else if(d.ask){
   const txt=$("#pd").value.trim();if(!txt){toast(t("needDest"));return}
   const dest=resolve(txt),from=$("#pf").value,day=+$("#pdy").value,h=$("#ph").value;S.back=$("#pb").checked;S.dest=dest;
-  const m=S.trips.find(x=>x.dest===dest&&x.seats>0);
+  // Sirve un conductor que va al mismo sitio, con plaza, y que sale entre 15 min y 3 h antes de la
+  // hora de llegada pedida. Si hay varios, mejor uno del mismo pueblo.
+  const gap=x=>mins(h)-mins(x.dep),ok=S.trips.filter(x=>x.dest===dest&&x.seats>0&&gap(x)>=15&&gap(x)<=180);
+  const m=ok.find(x=>x.from===from)||ok[0];
   if(m){m.seats--;S.mine.unshift({k:"conf",dest,day,drv:m.drv,dep:m.dep,from:m.from})}
   else{S.wait.unshift({id:S.nid++,n:null,from,dest,day,h});S.mine.unshift({k:"pend",dest,day,h,from})}
   S.result={m};render();
