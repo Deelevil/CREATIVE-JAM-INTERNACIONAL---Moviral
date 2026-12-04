@@ -10,8 +10,9 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Moviral · Movilidad rural · Mobilidade rural · Rural mobility">
 <meta property="og:description" content="Vecinos con coche llevan a quien vive en las aldeas al hospital, la farmacia o el mercado. · Veciños con coche levan a quen vive nas aldeas ao hospital, á farmacia ou ao mercado. · Vizinhos com carro levam quem vive nas aldeias ao hospital, à farmácia ou ao mercado. · Neighbours with a car take people from rural villages to the hospital, pharmacy or market.">
-<!-- LOGO (icono de la pestaña): cuando haya logo, cambia este href por "logo.svg" o "logo.png". -->
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%232b7a27'/><text x='32' y='45' font-family='Arial' font-weight='700' font-size='38' text-anchor='middle' fill='white'>M</text></svg>">
+<!-- LOGO: icono de la pestaña y del móvil -->
+<link rel="icon" href="icono.png">
+<link rel="apple-touch-icon" href="icono.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
@@ -29,6 +30,7 @@ header{background:var(--g);color:var(--on);padding:14px 18px 0}
 .brand{display:flex;align-items:center;gap:12px;font-size:26px;font-weight:700;margin:0}
 .brand small{display:block;font-size:14px;font-weight:400;opacity:.9}
 .logo{flex:none;display:block;height:44px;width:auto;max-width:180px;object-fit:contain}
+img.logo{background:var(--card);border-radius:12px;padding:3px 6px}
 span.logo{width:44px;border-radius:12px;background:var(--on);color:var(--g);display:grid;place-items:center;font-size:28px;font-weight:700}
 .logo.xl{height:96px;max-width:320px;margin:4px 0 14px}
 span.logo.xl{width:96px;border-radius:24px;background:var(--g);color:var(--on);font-size:60px}
@@ -81,9 +83,9 @@ header .chip{background:transparent;color:var(--on);border-color:var(--on);paddi
 <div class="toast hide" id="toast" role="status"></div>
 
 <script>
-// LOGO: cuando tengáis el logo, subidlo a la raíz del repo y poned aquí su nombre, p. ej. "logo.svg".
+// LOGO: archivo del logo en la raíz del repo.
 // Vacío = se ve la "M" provisional. Sale en la cabecera y, más grande, en la portada.
-const LOGO="";
+const LOGO="logo.png";
 const logo=(c="")=>LOGO?`<img class="logo ${c}" src="${LOGO}" alt="">`:`<span class="logo ${c}" aria-hidden="true">M</span>`;
 const LANGS=[["es","Castellano"],["gl","Galego"],["pt","Português"],["en","English"]];
 const VOICE={es:"es-ES",gl:"gl-ES",pt:"pt-PT",en:"en-GB"};
