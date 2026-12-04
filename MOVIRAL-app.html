@@ -204,6 +204,11 @@ function autocomplete(id){
 }
 ['dest','origin','dd'].forEach(autocomplete);
 document.addEventListener('click',e=>{if(!e.target.closest('.sug,[aria-controls^="sug-"]'))closeSug()});
+// Pregunta antes de cancelar el pedido, para no borrarlo de un toque sin querer.
+Object.assign(dict,{"Tem a certeza de que quer cancelar o pedido?":"¿Seguro que quiere cancelar la solicitud?"});
+Object.assign(dictGl,{"Tem a certeza de que quer cancelar o pedido?":"Seguro que quere cancelar a solicitude?"});
+Object.assign(dictEn,{"Tem a certeza de que quer cancelar o pedido?":"Are you sure you want to cancel your request?"});
+{const b=$('cancel'),go=b.onclick;b.onclick=e=>{if(confirm(tr('Tem a certeza de que quer cancelar o pedido?')))go.call(b,e)}}
 // «Ver no Google Maps»: abre en otra pestaña el destino del pasajero o el trayecto del conductor
 // con un enlace público de Google Maps (sin clave). Los botones se crean aquí y se traducen con say().
 Object.assign(dict,{"🗺 Ver no Google Maps":"🗺 Ver en Google Maps","🗺 Ver o trajeto no Google Maps":"🗺 Ver el trayecto en Google Maps"});
