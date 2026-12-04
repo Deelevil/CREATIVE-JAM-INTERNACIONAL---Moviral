@@ -187,7 +187,7 @@ document.addEventListener("click",e=>{
   const nm=S.mode==="up"&&$("#li-n").value.trim()?$("#li-n").value.trim():em.split("@")[0];S.user=nm.charAt(0).toUpperCase()+nm.slice(1);S.view="home";render()}
  else if(d.out){S=JSON.parse(S0);try{localStorage.removeItem("mv-state")}catch(x){}render()}
  else if(d.store)toast(t("soon"));
- else if(d.go){S.view=d.go;render();window.scrollTo(0,0)}
+ else if(d.go){S.view=d.go;S.result=null;S.pub=null;render();window.scrollTo(0,0)}
  else if(d.help)toast(t("callT"));
  else if(d.dest){S.dest=d.dest;render()}
  else if(d.voice)voice();
